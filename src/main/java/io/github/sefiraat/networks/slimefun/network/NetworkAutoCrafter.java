@@ -107,10 +107,7 @@ public class NetworkAutoCrafter extends NetworkObject {
         final NetworkRoot root = definition.getNode().getRoot();
 
         if (!this.withholding) {
-            final ItemStack stored = blockMenu.getItemInSlot(OUTPUT_SLOT);
-            if (stored != null && stored.getType() != Material.AIR) {
-                root.addItemStack(stored);
-            }
+            root.addItemStack(blockMenu, OUTPUT_SLOT);
         }
 
         final ItemStack blueprint = blockMenu.getItemInSlot(BLUEPRINT_SLOT);

@@ -128,18 +128,12 @@ public abstract class AbstractGrid extends NetworkObject {
     }
 
     protected void tryAddItem(@Nonnull BlockMenu blockMenu) {
-        final ItemStack itemStack = blockMenu.getItemInSlot(getInputSlot());
-
-        if (itemStack == null || itemStack.getType() == Material.AIR) {
-            return;
-        }
-
         final NodeDefinition definition = NetworkStorage.getAllNetworkObjects().get(blockMenu.getLocation());
         if (definition.getNode() == null) {
             return;
         }
 
-        definition.getNode().getRoot().addItemStack(itemStack);
+        definition.getNode().getRoot().addItemStack(blockMenu, getInputSlot());
     }
 
     protected void updateDisplay(@Nonnull BlockMenu blockMenu) {

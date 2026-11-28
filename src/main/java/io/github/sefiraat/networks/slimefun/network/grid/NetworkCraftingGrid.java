@@ -256,12 +256,7 @@ public class NetworkCraftingGrid extends AbstractGrid {
         }
 
         for (int recipeSlot : CRAFT_ITEMS) {
-            final ItemStack stack = menu.getItemInSlot(recipeSlot);
-
-            if (stack == null || stack.getType() == Material.AIR) {
-                continue;
-            }
-            definition.getNode().getRoot().addItemStack(stack);
+            definition.getNode().getRoot().addItemStack(menu, recipeSlot);
         }
     }
 }
