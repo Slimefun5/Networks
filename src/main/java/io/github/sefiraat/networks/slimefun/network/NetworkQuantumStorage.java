@@ -175,6 +175,11 @@ public class NetworkQuantumStorage extends SlimefunItem implements DistinctiveIt
         );
     }
 
+    /**
+     * @implNote The input slot is cleared once fully absorbed: on 1.8 to 1.10 a live menu stack set to amount 0 stays
+     *           in the slot, so the cache counted the same input again every tick (see core's
+     *           {@code InventoryCompat#consumeSlot}).
+     */
     private void onTick(Block block) {
         final BlockMenu blockMenu = BlockStorage.getInventory(block);
 
@@ -196,6 +201,9 @@ public class NetworkQuantumStorage extends SlimefunItem implements DistinctiveIt
         final ItemStack input = blockMenu.getItemInSlot(INPUT_SLOT);
         if (input != null && input.getType() != Material.AIR) {
             tryInputItem(blockMenu.getLocation(), new ItemStack[]{input}, cache);
+            if (input.getAmount() <= 0) {
+                blockMenu.replaceExistingItem(INPUT_SLOT, null, false);
+            }
         }
 
         final ItemStack output = blockMenu.getItemInSlot(OUTPUT_SLOT);
@@ -513,6 +521,11 @@ public class NetworkQuantumStorage extends SlimefunItem implements DistinctiveIt
         return getItemStack(cache, blockMenu, cache.getItemStack().getMaxStackSize());
     }
 
+    /**
+     * @implNote The output slot is cleared once the request takes all of it: on 1.8 to 1.10 a live menu stack set to
+     *           amount 0 stays in the slot, so the network received the items and the slot kept them (see core's
+     *           {@code InventoryCompat#consumeSlot}).
+     */
     @ParametersAreNonnullByDefault
     @Nullable
     public static ItemStack getItemStack(@Nonnull QuantumCache cache, @Nonnull BlockMenu blockMenu, int amount) {
@@ -535,6 +548,9 @@ public class NetworkQuantumStorage extends SlimefunItem implements DistinctiveIt
                     int additional = Math.min(amount - fetched.getAmount(), output.getAmount());
                     output.setAmount(output.getAmount() - additional);
                     fetched.setAmount(fetched.getAmount() + additional);
+                }
+                if (output.getAmount() <= 0) {
+                    blockMenu.replaceExistingItem(OUTPUT_SLOT, null, false);
                 }
             }
             syncBlock(blockMenu.getLocation(), cache);
