@@ -14,6 +14,7 @@ import io.github.thebusybiscuit.slimefun5.api.items.SlimefunItem;
 import io.github.thebusybiscuit.slimefun5.api.items.SlimefunItemStack;
 import io.github.thebusybiscuit.slimefun5.api.recipes.RecipeType;
 import io.github.thebusybiscuit.slimefun5.core.attributes.DistinctiveItem;
+import io.github.thebusybiscuit.slimefun5.core.attributes.VirtualItemStorage;
 import io.github.thebusybiscuit.slimefun5.core.handlers.BlockBreakHandler;
 import io.github.thebusybiscuit.slimefun5.core.handlers.BlockPlaceHandler;
 import io.github.thebusybiscuit.slimefun5.implementation.Slimefun;
@@ -44,11 +45,12 @@ import javax.annotation.Nullable;
 import javax.annotation.ParametersAreNonnullByDefault;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class NetworkQuantumStorage extends SlimefunItem implements DistinctiveItem {
+public class NetworkQuantumStorage extends SlimefunItem implements DistinctiveItem, VirtualItemStorage {
 
     /** Slots 0 to 35, the main inventory and hotbar on every version; {@code getStorageContents} is 1.9+. */
     private static final int PLAYER_STORAGE_SLOTS = 36;
@@ -570,6 +572,19 @@ public class NetworkQuantumStorage extends SlimefunItem implements DistinctiveIt
 
     public static int[] getSizes() {
         return SIZES;
+    }
+
+    /** The cache's count only: the stack in the output slot has already been taken out of it. */
+    @Nonnull
+    @Override
+    public Map<ItemStack, Long> getVirtuallyStored(@Nonnull Location location) {
+        final QuantumCache cache = CACHES.get(location);
+        if (cache == null || cache.getItemStack() == null || cache.getAmount() <= 0) {
+            return Collections.emptyMap();
+        }
+        final ItemStack kind = cache.getItemStack().clone();
+        kind.setAmount(1);
+        return Collections.singletonMap(kind, (long) cache.getAmount());
     }
 
     @Override
