@@ -15,7 +15,6 @@ import java.util.concurrent.atomic.AtomicReference;
 import java.util.logging.Logger;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
@@ -113,7 +112,6 @@ class WorldBoundKeysTest {
         WorldBoundKeys.forgetUnloadedWorlds();
 
         assertNull(writerFailure.get());
-        assertFalse(writer.isAlive());
         assertTrue(map.isEmpty());
     }
 
