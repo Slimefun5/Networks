@@ -12,7 +12,7 @@ jobs:
     uses: intisy/workflows/.github/workflows/test.yml@main
     with:
       java_version: '25'
-      gradle_test: build -x test
+      gradle_test: build
       gradle_args: --no-daemon
     secrets:
       envPAT: ${{ secrets.PAT }}
