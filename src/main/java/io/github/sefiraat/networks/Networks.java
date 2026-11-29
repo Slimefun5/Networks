@@ -3,7 +3,7 @@ package io.github.sefiraat.networks;
 import io.github.sefiraat.networks.commands.NetworksMain;
 import io.github.sefiraat.networks.managers.ListenerManager;
 import io.github.sefiraat.networks.managers.SupportedPluginManager;
-
+import io.github.sefiraat.networks.utils.WorldBoundKeys;
 
 import io.github.sefiraat.networks.slimefun.NetworkSlimefunItems;
 import io.github.sefiraat.networks.slimefun.network.NetworkController;
@@ -65,7 +65,7 @@ public class Networks extends JavaPlugin implements SlimefunAddon {
         setupSlimefun();
 
         this.listenerManager = new ListenerManager();
-        getServer().getScheduler().runTaskTimer(this, NetworkStorage::forgetUnloadedWorlds, UNLOADED_WORLD_SWEEP_TICKS, UNLOADED_WORLD_SWEEP_TICKS);
+        getServer().getScheduler().runTaskTimer(this, WorldBoundKeys::forgetUnloadedWorlds, UNLOADED_WORLD_SWEEP_TICKS, UNLOADED_WORLD_SWEEP_TICKS);
         this.getCommand("networks").setExecutor(new NetworksMain());
 
         setupMetrics();

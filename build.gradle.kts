@@ -18,4 +18,21 @@ dependencies {
     compileOnly("org.jetbrains:annotations:23.0.0")
     githubCompileOnly("Slimefun5:InfinityExpansion:v1.1.2")
     compileOnly("com.bgsoftware:WildChestsAPI:2024.1")
+
+    testImplementation(platform("org.junit:junit-bom:5.11.4"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    testImplementation("org.mockito:mockito-core:4.11.0")
+}
+
+configurations.testImplementation {
+    extendsFrom(configurations.compileOnly.get())
+}
+
+tasks.matching { it.name == "compileTestJava" || it.name == "test" }.configureEach {
+    enabled = true
+}
+
+tasks.named<Test>("test") {
+    useJUnitPlatform()
 }
