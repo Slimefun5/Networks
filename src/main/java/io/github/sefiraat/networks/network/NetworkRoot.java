@@ -793,13 +793,12 @@ public class NetworkRoot extends NetworkNode {
         int fallBackSlot = 0;
 
         for (BlockMenu blockMenu : getCellMenus()) {
-            final ItemStack[] contents = blockMenu.getContents();
-            for (int slot = 0; slot < contents.length; slot++) {
-                final ItemStack itemStack = contents[slot];
+            int i = 0;
+            for (ItemStack itemStack : blockMenu.getContents()) {
                 if (itemStack == null || MaterialCompat.isAir(itemStack.getType())) {
                     if (fallbackBlockMenu == null) {
                         fallbackBlockMenu = blockMenu;
-                        fallBackSlot = slot;
+                        fallBackSlot = i;
                     }
                     continue;
                 }
@@ -821,6 +820,7 @@ public class NetworkRoot extends NetworkNode {
                         return;
                     }
                 }
+                i++;
             }
         }
 
