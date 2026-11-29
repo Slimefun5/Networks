@@ -7,6 +7,7 @@ import io.github.sefiraat.networks.utils.Keys;
 import io.github.sefiraat.networks.utils.MaterialCompat;
 import io.github.sefiraat.networks.utils.StackUtils;
 import io.github.sefiraat.networks.utils.Theme;
+import io.github.sefiraat.networks.utils.WorldBoundKeys;
 import io.github.sefiraat.networks.utils.datatypes.PersistentQuantumStorageType;
 import io.github.thebusybiscuit.slimefun5.api.items.ItemGroup;
 import io.github.thebusybiscuit.slimefun5.api.items.LiveLore;
@@ -46,9 +47,10 @@ import javax.annotation.ParametersAreNonnullByDefault;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentMap;
 
 public class NetworkQuantumStorage extends SlimefunItem implements DistinctiveItem, VirtualItemStorage {
 
@@ -126,9 +128,11 @@ public class NetworkQuantumStorage extends SlimefunItem implements DistinctiveIt
     private static final int[] OUTPUT_SLOTS = new int[]{6, 8};
     private static final int[] BACKGROUND_SLOTS = new int[]{9, 10, 11, 12, 14, 15, 16, 17};
 
-    private static final Map<Location, QuantumCache> CACHES = new HashMap<>();
+    private static final ConcurrentMap<Location, QuantumCache> CACHES = new ConcurrentHashMap<>();
 
     static {
+        WorldBoundKeys.track(CACHES);
+
         final ItemMeta itemMeta = NO_ITEM.getItemMeta();
         // Version-safe PDC marker (no-op pre-1.14); stored as a byte to mirror dough's boolean encoding.
         PdcCompat.set(itemMeta, Keys.newKey("display"), "BYTE", (byte) 1);
@@ -445,10 +449,9 @@ public class NetworkQuantumStorage extends SlimefunItem implements DistinctiveIt
     protected void onBreak(@Nonnull BlockBreakEvent event) {
         final Location location = event.getBlock().getLocation();
         final BlockMenu blockMenu = BlockStorage.getInventory(event.getBlock());
+        final QuantumCache cache = CACHES.remove(location);
 
         if (blockMenu != null) {
-            final QuantumCache cache = CACHES.remove(blockMenu.getLocation());
-
             if (cache != null && cache.getAmount() > 0 && cache.getItemStack() != null) {
                 final ItemStack itemToDrop = this.getItem().clone();
                 final ItemMeta itemMeta = itemToDrop.getItemMeta();
