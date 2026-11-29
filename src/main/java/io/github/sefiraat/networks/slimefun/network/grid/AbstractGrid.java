@@ -32,6 +32,7 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
+import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
@@ -125,6 +126,12 @@ public abstract class AbstractGrid extends NetworkObject {
                 }
             }
         );
+    }
+
+    @Override
+    protected void onBreak(@Nonnull BlockBreakEvent event) {
+        super.onBreak(event);
+        getCacheMap().remove(event.getBlock().getLocation());
     }
 
     protected void tryAddItem(@Nonnull BlockMenu blockMenu) {

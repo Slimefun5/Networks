@@ -7,6 +7,7 @@ import io.github.sefiraat.networks.network.SupportedRecipes;
 import io.github.sefiraat.networks.slimefun.NetworkSlimefunItems;
 import io.github.sefiraat.networks.utils.MaterialCompat;
 import io.github.sefiraat.networks.utils.Theme;
+import io.github.sefiraat.networks.utils.WorldBoundKeys;
 import io.github.thebusybiscuit.slimefun5.api.items.ItemGroup;
 import io.github.thebusybiscuit.slimefun5.api.items.SlimefunItemStack;
 import io.github.thebusybiscuit.slimefun5.api.recipes.RecipeType;
@@ -25,8 +26,9 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import javax.annotation.Nonnull;
-import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentMap;
 
 public class NetworkCraftingGrid extends AbstractGrid {
 
@@ -58,7 +60,11 @@ public class NetworkCraftingGrid extends AbstractGrid {
         Theme.CLICK_INFO + "Shift Left Click: " + Theme.PASSIVE + "Try to return items"
     );
 
-    private static final Map<Location, GridCache> CACHE_MAP = new HashMap<>();
+    private static final ConcurrentMap<Location, GridCache> CACHE_MAP = new ConcurrentHashMap<>();
+
+    static {
+        WorldBoundKeys.track(CACHE_MAP);
+    }
 
 
     public NetworkCraftingGrid(ItemGroup itemGroup, SlimefunItemStack item, RecipeType recipeType, ItemStack[] recipe) {
