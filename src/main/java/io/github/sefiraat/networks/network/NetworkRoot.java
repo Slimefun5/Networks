@@ -816,7 +816,7 @@ public class NetworkRoot extends NetworkNode {
                     // Mark dirty otherwise changes will not save
                     blockMenu.markDirty();
 
-                    if (incomingStackAmount == 0) {
+                    if (incoming.getAmount() <= 0) {
                         return;
                     }
                 }
@@ -824,7 +824,7 @@ public class NetworkRoot extends NetworkNode {
             }
         }
 
-        if (fallbackBlockMenu != null) {
+        if (fallbackBlockMenu != null && incoming.getAmount() > 0) {
             fallbackBlockMenu.replaceExistingItem(fallBackSlot, incoming.clone());
             incoming.setAmount(0);
         }
