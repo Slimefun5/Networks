@@ -58,13 +58,18 @@ public class NetworkGrabber extends NetworkDirectional {
                 BlockStorage.mutateInventorySafely(() -> {
                     int before = itemStack.getAmount();
                     definition.getNode().getRoot().addItemStack(targetMenu, slot);
-                    if (definition.getNode().getRoot().isDisplayParticles() && itemStack.getAmount() < before) {
+                    if (definition.getNode().getRoot().isDisplayParticles() && amountInSlot(targetMenu, slot) < before) {
                         showParticle(blockMenu.getLocation(), direction);
                     }
                 }, targetMenu.getLocation());
                 break;
             }
         }
+    }
+
+    private static int amountInSlot(@Nonnull BlockMenu blockMenu, int slot) {
+        final ItemStack itemStack = blockMenu.getItemInSlot(slot);
+        return itemStack == null || itemStack.getType() == Material.AIR ? 0 : itemStack.getAmount();
     }
 
     @Override
