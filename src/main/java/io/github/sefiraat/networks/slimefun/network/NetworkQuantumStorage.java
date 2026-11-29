@@ -559,8 +559,9 @@ public class NetworkQuantumStorage extends SlimefunItem implements DistinctiveIt
             syncBlock(blockMenu.getLocation(), cache);
             return fetched;
         } else {
+            final ItemStack fetched = cache.withdrawItem(amount);
             syncBlock(blockMenu.getLocation(), cache);
-            return cache.withdrawItem(amount);
+            return fetched;
         }
     }
 
