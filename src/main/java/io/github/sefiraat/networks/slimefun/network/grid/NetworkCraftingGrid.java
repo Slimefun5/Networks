@@ -12,7 +12,6 @@ import io.github.thebusybiscuit.slimefun5.api.items.SlimefunItemStack;
 import io.github.thebusybiscuit.slimefun5.api.recipes.RecipeType;
 import io.github.thebusybiscuit.slimefun5.implementation.Slimefun;
 import io.github.thebusybiscuit.slimefun5.libraries.dough.items.CustomItemStack;
-import io.github.thebusybiscuit.slimefun5.libraries.dough.items.ItemUtils;
 import io.github.thebusybiscuit.slimefun5.libraries.dough.protection.Interaction;
 import io.github.thebusybiscuit.slimefun5.libraries.xseries.XMaterial;
 import me.mrCookieSlime.Slimefun.api.inventory.BlockMenu;
@@ -236,7 +235,7 @@ public class NetworkCraftingGrid extends AbstractGrid {
             if (itemInSlot != null) {
                 final ItemStack itemInSlotClone = itemInSlot.clone();
                 itemInSlotClone.setAmount(1);
-                ItemUtils.consumeItem(menu.getItemInSlot(recipeSlot), 1, true);
+                menu.consumeItem(recipeSlot, 1, true);
                 if (menu.getItemInSlot(recipeSlot) == null) {
                     final GridItemRequest request = new GridItemRequest(itemInSlotClone, 1, player);
                     final ItemStack requestingStack = definition.getNode().getRoot().getItemStack(request);
