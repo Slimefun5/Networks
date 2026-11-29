@@ -25,7 +25,6 @@ import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.inventory.ItemStack;
 
 import javax.annotation.Nonnull;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
@@ -44,13 +43,14 @@ public class NetworkController extends NetworkObject {
     }
 
     private final ItemSetting<Integer> maxNodes;
-    protected final Map<Location, Boolean> firstTickMap = new HashMap<>();
+    protected final ConcurrentMap<Location, Boolean> firstTickMap = new ConcurrentHashMap<>();
 
     public NetworkController(ItemGroup itemGroup, SlimefunItemStack item, RecipeType recipeType, ItemStack[] recipe) {
         super(itemGroup, item, recipeType, recipe, NodeType.CONTROLLER);
 
         maxNodes = new IntRangeSetting(this, "max_nodes", 10, 2000, 5000);
         addItemSetting(maxNodes);
+        WorldBoundKeys.track(firstTickMap);
 
         addItemHandler(
             new BlockTicker() {
@@ -123,6 +123,7 @@ public class NetworkController extends NetworkObject {
         final Location location = event.getBlock().getLocation();
         NETWORKS.remove(location);
         CRAYONS.remove(location);
+        firstTickMap.remove(location);
     }
 
     @Override

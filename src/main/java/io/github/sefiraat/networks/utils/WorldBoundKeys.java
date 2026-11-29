@@ -12,8 +12,9 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Predicate;
 
 /**
- * The static maps Networks keys by {@link Location}, so the entries of a world the server no longer has are
- * forgotten in all of them at once. A block break never reaches those entries, and each one keeps its world alive.
+ * The maps Networks keys by {@link Location} for the server's lifetime (static ones and those on its singleton
+ * items), so the entries of a world the server no longer has are forgotten in all of them at once. A block break
+ * never reaches those entries, and each one keeps its world alive.
  *
  * @implNote Only concurrent maps can be tracked: async block tickers write them while the sweeps run on the main
  *           thread, and {@code removeIf} on a concurrent key set is safe against those writers.
