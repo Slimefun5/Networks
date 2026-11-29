@@ -56,7 +56,7 @@ public class NetworkGrabber extends NetworkDirectional {
             if (itemStack != null && itemStack.getType() != Material.AIR) {
                 // Foreign player-viewable inventory: mutate on the main thread so it can't race the viewer's clicks.
                 BlockStorage.mutateInventorySafely(() -> {
-                    int before = itemStack.getAmount();
+                    int before = amountInSlot(targetMenu, slot);
                     definition.getNode().getRoot().addItemStack(targetMenu, slot);
                     if (definition.getNode().getRoot().isDisplayParticles() && amountInSlot(targetMenu, slot) < before) {
                         showParticle(blockMenu.getLocation(), direction);
