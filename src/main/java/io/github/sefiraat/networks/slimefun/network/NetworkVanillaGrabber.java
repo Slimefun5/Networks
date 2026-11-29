@@ -113,9 +113,12 @@ public class NetworkVanillaGrabber extends NetworkDirectional {
 
         if (inventory instanceof FurnaceInventory) {
             final ItemStack furnaceInventoryFuel = ((FurnaceInventory) inventory).getFuel();
-            grabItem(blockMenu, inventory, FURNACE_RESULT_SLOT);
+            final boolean grabbedResult = grabItem(blockMenu, inventory, FURNACE_RESULT_SLOT);
 
-            if (furnaceInventoryFuel != null && furnaceInventoryFuel.getType() == MaterialCompat.material(XMaterial.BUCKET)) {
+            if (!grabbedResult
+                && furnaceInventoryFuel != null
+                && furnaceInventoryFuel.getType() == MaterialCompat.material(XMaterial.BUCKET)
+            ) {
                 grabItem(blockMenu, inventory, FURNACE_FUEL_SLOT);
             }
 
